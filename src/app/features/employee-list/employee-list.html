@@ -1,1 +1,175 @@
-<p>employee-list works!</p>
+<section class="list-page" aria-labelledby="employee-list-title">
+  <div class="list-page__header">
+    <div>
+      <h1 id="employee-list-title">Daftar Karyawan</h1>
+      <p class="muted">Gunakan fitur pencarian untuk memudahkan Anda mengelola data karyawan.</p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="goToAdd()">+ Tambah Karyawan</button>
+  </div>
+
+  @if (toast(); as toast) {
+    <div class="toast" [class.toast--warning]="toast.tone === 'warning'" [class.toast--danger]="toast.tone === 'danger'" role="status">
+      <span>{{ toast.message }}</span>
+      <button type="button" class="toast__close" aria-label="Tutup notifikasi" (click)="dismissToast()">x</button>
+    </div>
+  }
+
+  <div class="list-page__toolbar">
+    <form class="toolbar" (submit)="$event.preventDefault()">
+
+      <div class="toolbar__field">
+        <label for="search-name">Nama</label>
+        <input
+          id="search-name"
+          name="searchName"
+          type="search"
+          placeholder="Cari berdasarkan nama..."
+          [value]="data.searchName()"
+          (input)="data.updateSearchName(searchName.value)"
+          #searchName
+        />
+      </div>
+      <div class="toolbar__field">
+        <label for="search-group">Group</label>
+        <input
+          id="search-group"
+          name="searchGroup"
+          type="search"
+          placeholder="Cari berdasarkan group..."
+          [value]="data.searchGroup()"
+          (input)="data.updateSearchGroup(searchGroup.value)"
+          #searchGroup
+        />
+      </div>
+
+      <div class="toolbar__field toolbar__field--size">
+        <label for="page-size">Baris perhalaman</label>
+        <select id="page-size" #pageSize [value]="data.pageSize()" (change)="data.setPageSize(+pageSize.value)">
+          @for (size of pageSizeOptions; track size) {
+            <option [value]="size">{{ size }}</option>
+          }
+        </select>
+      </div>
+
+      <button type="button" class="btn btn--secondary" (click)="data.clearSearch()">Bersihkan cari</button>
+    </form>
+  </div>
+
+  @if (data.error()) {
+    <div class="alert" role="alert">
+      <span>{{ data.error() }}</span>
+      <button type="button" class="btn btn--secondary btn--sm" (click)="data.reload()">Coba lagi</button>
+    </div>
+  }
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col" [attr.aria-sort]="ariaSort('username')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('username')">
+              Username <span aria-hidden="true">{{ sortSymbol('username') }}</span>
+            </button>
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('firstName')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('firstName')">
+              Nama Lengkap <span aria-hidden="true">{{ sortSymbol('firstName') }}</span>
+            </button>
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('email')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('email')">
+              Email <span aria-hidden="true">{{ sortSymbol('email') }}</span>
+            </button>
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('birthDate')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('birthDate')">
+              Tanggal Lahir <span aria-hidden="true">{{ sortSymbol('birthDate') }}</span>
+            </button>
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('basicSalary')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('basicSalary')">
+              Gaji <span aria-hidden="true">{{ sortSymbol('basicSalary') }}</span>
+            </button>
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('group')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('group')">
+              Group <span aria-hidden="true">{{ sortSymbol('group') }}</span>
+            </button>
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('status')">
+            <button type="button" class="th-sort" (click)="data.toggleSort('status')">
+              Status <span aria-hidden="true">{{ sortSymbol('status') }}</span>
+            </button>
+          </th>
+          <th scope="col">Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (data.loading()) {
+          <tr>
+            <td colspan="8" class="loading-state">
+              <span class="spinner" aria-hidden="true"></span>
+              Memuat data karyawan...
+            </td>
+          </tr>
+        } @else {
+        @for (employee of data.paginated(); track employee.id) {
+          <tr>
+            <td>
+              <a
+                class="row-link"
+                [routerLink]="['/employees', employee.id]"
+                [attr.aria-label]="'Tampilkan detail ' + employee.username"
+              >{{ employee.username }}</a>
+            </td>
+            <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.birthDate | formatDate }}</td>
+            <td class="cell--number">{{ employee.basicSalary | formatRp }}</td>
+            <td>{{ employee.group }}</td>
+            <td><span [class]="'badge badge--' + badgeTone(employee.status)">{{ employee.status }}</span></td>
+            <td class="cell--actions">
+              <button type="button" class="btn btn--warning btn--sm" (click)="onEdit(employee)">Ubah</button>
+              <button type="button" class="btn btn--danger btn--sm" (click)="onDelete(employee)">Hapus</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty-state">
+              <p>Karyawan tidak ditemukan.</p>
+              <button type="button" class="btn btn--secondary" (click)="data.clearSearch()">Reset pencarian</button>
+            </td>
+          </tr>
+        }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="pagination" aria-label="Paginasi">
+    <p class="muted">
+      Memperlihatkan {{ shownStart() }} – {{ shownEnd() }} dari {{ data.totalItems() }} data
+    </p>
+
+    <div class="pagination__controls">
+      <button
+        type="button"
+        class="btn btn--secondary"
+        [disabled]="data.page() <= 1"
+        (click)="data.setPage(data.page() - 1)"
+      >Sebelumnya</button>
+
+      <span class="pagination__info" aria-live="polite">
+        Halaman {{ data.page() }} / {{ data.totalPages() }}
+      </span>
+
+      <button
+        type="button"
+        class="btn btn--secondary"
+        [disabled]="data.page() >= data.totalPages()"
+        (click)="data.setPage(data.page() + 1)"
+      >Selanjutnya</button>
+    </div>
+  </footer>
+</section>
