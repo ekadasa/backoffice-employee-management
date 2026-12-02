@@ -1,7 +1,7 @@
 import { computed, Service, signal } from '@angular/core';
 
-const MOCK_USERNAME = 'admin';
-const MOCK_PASSWORD = '12345';
+export const MOCK_USERNAME = 'admin';
+export const MOCK_PASSWORD = '12345';
 
 @Service()
 export class Auth {
