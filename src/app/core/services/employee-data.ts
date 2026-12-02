@@ -90,7 +90,7 @@ export class EmployeeData {
       this.#employees.set(await this.#api.list());
     } catch (error) {
       this.#employees.set([]);
-      this.error.set(error instanceof Error ? error.message : 'An unexpected error occurred.');
+      this.error.set(error instanceof Error ? error.message : 'Terjadi kesalahan dalam menunggu server. Coba lagi nanti.');
     } finally {
       this.loading.set(false);
     }
@@ -108,6 +108,7 @@ export class EmployeeData {
   }
 
   getById(id: string): Employee | undefined {
+    console.log('getdata by id', id)
     return this.employees().find(employee => employee.id === id);
   }
 
