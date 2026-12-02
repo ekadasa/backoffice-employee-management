@@ -1,1 +1,47 @@
-<p>login works!</p>
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="login-card__header">
+      <h1 id="login-title">Manajemen Karyawan</h1>
+      <p>Silakan masuk sebelum melanjutkan.</p>
+    </div>
+
+    @if (loginError()) {
+      <p class="alert" role="alert">{{ loginError() }}</p>
+    }
+
+    <form class="login-form" (submit)="onSubmit($event)" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          placeholder="Masukkan username"
+          [formField]="loginForm.username"
+        />
+        @if (loginForm.username().touched() && loginForm.username().invalid()) {
+          <p class="field-hint-error">{{ loginForm.username().getError('required')?.message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Masukkan password"
+          [formField]="loginForm.password"
+        />
+        @if (loginForm.password().touched() && loginForm.password().invalid()) {
+          <p class="field-hint-error">{{ loginForm.password().getError('required')?.message }}</p>
+        }
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" [disabled]="loginForm().invalid()">
+        Login
+      </button>
+    </form>
+
+  </section>
+</main>
