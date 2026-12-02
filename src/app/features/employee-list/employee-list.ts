@@ -57,7 +57,7 @@ export class EmployeeList {
     this.toast.set(null);
   }
 
-  protected readonly badgeTone = statusToColor;
+  protected readonly badgeColor = statusToColor;
 
   protected sortSymbol(key: SortKey): string {
     if (this.data.sortKey() !== key) {

@@ -128,7 +128,7 @@
             <td>{{ employee.birthDate | formatDate }}</td>
             <td class="cell--number">{{ employee.basicSalary | formatRp }}</td>
             <td>{{ employee.group }}</td>
-            <td><span [class]="'badge badge--' + badgeTone(employee.status)">{{ employee.status }}</span></td>
+            <td><span [class]="'badge badge--' + badgeColor(employee.status)">{{ employee.status }}</span></td>
             <td class="cell--actions">
               <button type="button" class="btn btn--warning btn--sm" (click)="onEdit(employee)">Ubah</button>
               <button type="button" class="btn btn--danger btn--sm" (click)="onDelete(employee)">Hapus</button>
