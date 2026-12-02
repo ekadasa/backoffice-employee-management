@@ -1,1 +1,21 @@
-<p>employee works!</p>
+<div class="container">
+  <header class="container-header">
+    <a routerLink="/employees" class="container-header__brand" aria-label="Kembali ke daftar karyawan">
+      <img src="/favicon-32x32.png" alt="Kembali ke daftar karyawan" aria-hidden="true"/>
+      <span>Manajemen Karyawan</span>
+    </a>
+
+    <div class="container-header__menu">
+      @if (username()) {
+        <span class="welcome-text">
+          Halo, <strong>{{ username() }}</strong>
+        </span>
+      }
+      <button type="button" class="btn btn--secondary" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container__content">
+    <router-outlet />
+  </main>
+</div>

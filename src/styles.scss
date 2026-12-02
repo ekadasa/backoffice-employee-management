@@ -8,6 +8,7 @@
 
   --bg-page: #F8FAFC; // Slate 50
   --bg-surface: #FFF;
+  --bg-table-header: #F1F5F9; // Slate 100
 
   --border-color: #E2E8F0; // Slate 200
   --border-input: #CBD5E1; // Slate 300
@@ -116,6 +117,17 @@ input {
 
     &:hover:not(:disabled) {
       background: var(--color-primary-hover);
+    }
+  }
+
+  &--secondary {
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border-color: var(--border-input);
+
+    &:hover:not(:disabled) {
+      background: var(--bg-table-header);
+      border-color: var(--text-muted);
     }
   }
 
