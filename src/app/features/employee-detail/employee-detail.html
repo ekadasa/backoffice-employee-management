@@ -1,1 +1,66 @@
-<p>employee-detail works!</p>
+<section class="detail-page" aria-labelledby="employee-detail-title">
+  @if (data.loading()) {
+    <div class="loading-state" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      Memuat data karyawan...
+    </div>
+  } @else if (data.error()) {
+    <div class="alert" role="alert">
+      <span>{{ data.error() }}</span>
+      <button type="button" class="btn btn--secondary btn--sm" (click)="data.reload()">Coba lagi</button>
+    </div>
+  } @else if (employee(); as employee) {
+    <div class="detail-page__header">
+      <div>
+        <h1 id="employee-detail-title">{{ employee.firstName }} {{ employee.lastName }}</h1>
+        <p class="muted">{{ employee.description }}</p>
+      </div>
+      <button type="button" class="btn btn--primary" (click)="goBack()">OK</button>
+    </div>
+
+    <dl class="detail-card">
+      <div class="detail-card__row">
+        <dt>Username</dt>
+        <dd>{{ employee.username }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Nama Depan</dt>
+        <dd>{{ employee.firstName }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Nama Belakang</dt>
+        <dd>{{ employee.lastName }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Email</dt>
+        <dd>{{ employee.email }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Tanggal Lahir</dt>
+        <dd>{{ employee.birthDate | formatDate }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Gaji</dt>
+        <dd>{{ employee.basicSalary | formatRp }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Status</dt>
+        <dd><span [class]="'badge badge--' + badgeColor(employee.status)">{{ employee.status }}</span></dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Group</dt>
+        <dd>{{ employee.group }}</dd>
+      </div>
+      <div class="detail-card__row">
+        <dt>Deskripsi</dt>
+        <dd>{{ employee.description }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <div class="detail-page__header">
+      <h1 id="employee-detail-title">Karyawan tidak ditemukan</h1>
+    </div>
+    <p class="muted">Data karyawan tidak ditemukan dalam server.</p>
+    <button type="button" class="btn btn--primary" (click)="goBack()">OK</button>
+  }
+</section>

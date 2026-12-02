@@ -8,6 +8,7 @@
 
   --bg-page: #F8FAFC; // Slate 50
   --bg-surface: #FFF;
+  --bg-table-header: #F1F5F9; // Slate 100
 
   --border-color: #E2E8F0; // Slate 200
   --border-input: #CBD5E1; // Slate 300
@@ -19,6 +20,14 @@
   --color-danger: #DC2626; // Red 600
   --color-danger-bg: #FEE2E2; // Red 100
   --color-danger-text: #991B1B; // Red 800
+
+  --color-warning: #CA8A04; // Yellow 600
+  --color-warning-bg: #FEF9C3; // Yellow 100
+  --color-warning-text: #854D0E; // Yellow 800
+
+  --color-success: #16A34A; // Green 600
+  --color-success-bg: #DCFCE7; // Green 100
+  --color-success-text: #166534; // Green 800
 }
 
 *,
@@ -64,6 +73,11 @@ label {
   color: var(--text-secondary);
 }
 
+select {
+  cursor: pointer;
+}
+
+select,
 input {
   font: inherit;
   width: 100%;
@@ -90,6 +104,7 @@ input {
   font-size: 0.8rem;
   color: var(--color-danger-text);
 }
+
 
 .btn {
   display: inline-flex;
@@ -119,7 +134,94 @@ input {
     }
   }
 
+  &--secondary {
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border-color: var(--border-input);
+
+    &:hover:not(:disabled) {
+      background: var(--bg-table-header);
+      border-color: var(--text-muted);
+    }
+  }
+
+  &--warning {
+    color: var(--color-warning-text);
+    background: var(--color-warning-bg);
+    border-color: var(--color-warning);
+
+    &:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+  }
+
+  &--danger {
+    color: var(--color-danger-text);
+    background: var(--color-danger-bg);
+    border-color: var(--color-danger);
+
+    &:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+  }
+
   &--block {
     width: 100%;
   }
 }
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1rem;
+  color: var(--text-secondary);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--border-input);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-table-header);
+  border-radius: 999px;
+
+  &--success {
+    color: var(--color-success-text);
+    background: var(--color-success-bg);
+  }
+
+  &--warning {
+    color: var(--color-warning-text);
+    background: var(--color-warning-bg);
+  }
+
+  &--danger {
+    color: var(--color-danger-text);
+    background: var(--color-danger-bg);
+  }
+
+  &--neutral {
+    color: var(--text-secondary);
+    background: var(--bg-table-header);
+  }
+}
+
