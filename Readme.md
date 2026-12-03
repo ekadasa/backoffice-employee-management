@@ -63,3 +63,8 @@ Untuk menjaga kualitas dan kerapian *codebase*, Anda dapat menjalankan perintah 
   ```bash
   npm run lint
   ```
+
+## Acknowledgment
+* Ikon menggunakan [Font Awesome](https://fontawesome.com/).
+* Favicon dibuat menggunakan [Favicon.io](https://favicon.io/favicon-generator/).
+* Palet warna mengadopsi referensi warna dari [Tailwind CSS](https://tailwindcss.com/docs/colors).
