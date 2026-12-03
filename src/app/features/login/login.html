@@ -1,8 +1,29 @@
 <main class="login-page">
+  <aside class="login-brand" aria-label="Informasi Aplikasi">
+    <div class="login-brand__content">
+      <div class="login-brand__intro">
+        <div class="login-brand__logo">
+          <img src="/apple-touch-icon.png" alt="" />
+          <span>Manajemen Karyawan</span>
+        </div>
+
+        <p class="login-brand__title">Backoffice Management Portal</p>
+        <p class="login-brand__description">Kelola data dan tambah karyawan.</p>
+      </div>
+
+      <p class="login-brand__footer">Mock Login: username admin, password 12345</p>
+    </div>
+  </aside>
+
   <section class="login-card" aria-labelledby="login-title">
+    <div class="login-card__brand">
+      <img src="/favicon-32x32.png" alt="" />
+      <span id="login-title">Manajemen Karyawan</span>
+    </div>
+
     <div class="login-card__header">
-      <h1 id="login-title">Manajemen Karyawan</h1>
-      <p>Silakan masuk sebelum melanjutkan.</p>
+      <h1>Selamat datang!</h1>
+      <p>Silakan masuk untuk melanjutkan.</p>
     </div>
 
     @if (loginError()) {
@@ -12,13 +33,18 @@
     <form class="login-form" (submit)="onSubmit($event)" novalidate>
       <div class="form-group">
         <label for="username">Username</label>
-        <input
-          id="username"
-          type="text"
-          autocomplete="username"
-          placeholder="Masukkan username"
-          [formField]="loginForm.username"
-        />
+        <div class="input-field">
+          <span class="input-field__icon" aria-hidden="true">
+            <fa-icon [icon]="faUser" />
+          </span>
+          <input
+            id="username"
+            type="text"
+            autocomplete="username"
+            placeholder="Masukkan username"
+            [formField]="loginForm.username"
+          />
+        </div>
         @if (loginForm.username().touched() && loginForm.username().invalid()) {
           <p class="field-hint-error">{{ loginForm.username().getError('required')?.message }}</p>
         }
@@ -26,22 +52,43 @@
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Masukkan password"
-          [formField]="loginForm.password"
-        />
+        <div class="input-field input-field--password">
+          <span class="input-field__icon" aria-hidden="true">
+            <fa-icon [icon]="faLock" />
+          </span>
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="current-password"
+            placeholder="Masukkan password"
+            [formField]="loginForm.password"
+          />
+          <button
+            type="button"
+            class="input-field__toggle"
+            [attr.aria-label]="showPassword() ? 'Sembunyikan password' : 'Tampilkan password'"
+            [attr.aria-pressed]="showPassword()"
+            (click)="togglePasswordVisibility()"
+          >
+            @if (showPassword()) {
+              <fa-icon [icon]="faEyeSlash" />
+            } @else {
+              <fa-icon [icon]="faEye" />
+            }
+          </button>
+        </div>
         @if (loginForm.password().touched() && loginForm.password().invalid()) {
           <p class="field-hint-error">{{ loginForm.password().getError('required')?.message }}</p>
         }
       </div>
 
-      <button type="submit" class="btn btn--primary btn--block" [disabled]="loginForm().invalid()">
-        Login
+      <button
+        type="submit"
+        class="btn btn--primary btn--block login-form__submit"
+        [disabled]="loginForm().invalid()"
+      >
+        Masuk
       </button>
     </form>
-
   </section>
 </main>
