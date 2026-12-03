@@ -1,1 +1,149 @@
-<p>employee-create works!</p>
+<section class="form-page" aria-labelledby="employee-form-title">
+  <div class="form-page__header">
+    <h1 id="employee-form-title">Tambah Karyawan</h1>
+    <p class="muted">Semua data harus diisi sebelum menyimpan.</p>
+  </div>
+
+  @if (saveError()) {
+    <p class="alert" role="alert">{{ saveError() }}</p>
+  }
+
+  <form class="employee-form" (submit)="onSubmit($event)" novalidate>
+    <div class="grid">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="off"
+          placeholder="contoh: adi123"
+          [formField]="employeeForm.username"
+        />
+        @if (employeeForm.username().touched() && employeeForm.username().invalid()) {
+          <p class="field-hint-error">{{ employeeForm.username().getError('required')?.message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="off"
+          placeholder="contoh: adi123@gmail.com"
+          [formField]="employeeForm.email"
+        />
+        @if (employeeForm.email().touched() && employeeForm.email().invalid()) {
+          <p class="field-hint-error">
+            {{ employeeForm.email().getError('required')?.message ?? employeeForm.email().getError('email')?.message }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="firstName">Nama Depan</label>
+        <input
+          id="firstName"
+          type="text"
+          autocomplete="given-name"
+          placeholder="contoh: Adi"
+          [formField]="employeeForm.firstName"
+        />
+        @if (employeeForm.firstName().touched() && employeeForm.firstName().invalid()) {
+          <p class="field-hint-error">{{ employeeForm.firstName().getError('required')?.message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Nama Belakang</label>
+        <input
+          id="lastName"
+          type="text"
+          autocomplete="family-name"
+          placeholder="contoh: Prasojo"
+          [formField]="employeeForm.lastName"
+        />
+        @if (employeeForm.lastName().touched() && employeeForm.lastName().invalid()) {
+          <p class="field-hint-error">{{ employeeForm.lastName().getError('required')?.message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="birthDate">Tanggal Lahir</label>
+        <input
+          id="birthDate"
+          type="date"
+          [formField]="employeeForm.birthDate"
+        />
+        @if (employeeForm.birthDate().touched() && employeeForm.birthDate().invalid()) {
+          <p class="field-hint-error">
+            {{ employeeForm.birthDate().getError('required')?.message ?? employeeForm.birthDate().getError('maxDate')?.message }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="basicSalary">Gaji Pokok (Rp)</label>
+        <input
+          id="basicSalary"
+          type="number"
+          step="1"
+          placeholder="contoh: 10000000"
+          [formField]="employeeForm.basicSalary"
+        />
+        @if (employeeForm.basicSalary().touched() && employeeForm.basicSalary().invalid()) {
+          <p class="field-hint-error">
+            {{ employeeForm.basicSalary().getError('required')?.message ?? employeeForm.basicSalary().getError('min')?.message }}
+          </p>
+        }
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">Grup</span>
+        <app-select-search
+          [options]="groupOptions"
+          label="Grup"
+          placeholder="Cari grup..."
+          [value]="employeeForm.group().value()"
+          (valueChange)="onGroupChange($event)"
+        />
+        @if (employeeForm.group().touched() && employeeForm.group().invalid()) {
+          <p class="field-hint-error">{{ employeeForm.group().getError('required')?.message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" [formField]="employeeForm.status">
+          <option value="">Pilih status</option>
+          @for (status of statusOptions; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+        @if (employeeForm.status().touched() && employeeForm.status().invalid()) {
+          <p class="field-hint-error">{{ employeeForm.status().getError('required')?.message }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Deskripsi</label>
+      <textarea
+        id="description"
+        rows="4"
+        placeholder="Deskripsi singkat tentang karyawan..."
+        [formField]="employeeForm.description"
+      ></textarea>
+      @if (employeeForm.description().touched() && employeeForm.description().invalid()) {
+        <p class="field-hint-error">{{ employeeForm.description().getError('required')?.message }}</p>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary" [disabled]="employeeForm().invalid() || isSaving()">
+        {{ isSaving() ? 'Menyimpan...' : 'Simpan' }}
+      </button>
+      <button type="button" class="btn btn--ghost" [disabled]="isSaving()" (click)="onCancel()">Batal</button>
+    </div>
+  </form>
+</section>
