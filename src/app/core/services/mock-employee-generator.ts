@@ -149,7 +149,7 @@ export function generateEmployees(count: number): Employee[] {
       username,
       firstName,
       lastName,
-      email: `${username}@ekadasa.net`,
+      email: `${username}@gmail.com`,
       birthDate,
       basicSalary: randomSalary(6, 20),
       status,
