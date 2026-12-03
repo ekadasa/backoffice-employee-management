@@ -1,0 +1,58 @@
+<div class="select-search">
+  <button
+    #trigger
+    type="button"
+    class="select-search__trigger"
+    [class.select-search__trigger--placeholder]="!value()"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="open() ? listboxId : null"
+    (click)="toggle()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    <span class="select-search__value">{{ value() || placeholder() }}</span>
+    <span class="select-search__chevron" aria-hidden="true">▾</span>
+  </button>
+
+  @if (open()) {
+    <div class="select-search__popup">
+      <label class="visually-hidden" [for]="searchId">Cari {{ label() }}</label>
+      <input
+        #searchInput
+        type="text"
+        class="select-search__search"
+        [id]="searchId"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        [attr.aria-expanded]="true"
+        [attr.aria-controls]="filteredOptions().length > 0 ? listboxId : null"
+        [attr.aria-activedescendant]="activeOptionId()"
+        [value]="query()"
+        placeholder="Search..."
+        (input)="onSearchInput($event)"
+        (keydown)="onSearchKeydown($event)"
+      />
+
+      @if (filteredOptions().length > 0) {
+        <ul class="select-search__list" role="listbox" [id]="listboxId" [attr.aria-label]="label()">
+          @for (option of filteredOptions(); track option; let i = $index) {
+            <li
+              class="select-search__option"
+              role="option"
+              [id]="optionId(i)"
+              [class.select-search__option--active]="i === activeIndex()"
+              [attr.aria-selected]="option === value()"
+              (click)="select(option)"
+              (mousemove)="onOptionMouseMove(i)"
+            >
+              {{ option }}
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="select-search__empty">Tidak ada yang ditemukan</p>
+      }
+    </div>
+  }
+</div>
