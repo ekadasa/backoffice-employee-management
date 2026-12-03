@@ -69,6 +69,17 @@
 
   <div class="table-wrap">
     <table class="data-table">
+      <colgroup>
+        <col class="col--username" />
+        <col class="col--name" />
+        <col class="col--email" />
+        <col class="col--birthdate" />
+        <col class="col--salary" />
+        <col class="col--group" />
+        <col class="col--status" />
+        <col class="col--actions" />
+      </colgroup>
+
       <thead>
         <tr>
           <th scope="col" [attr.aria-sort]="ariaSort('username')">
@@ -129,7 +140,7 @@
               >{{ employee.username }}</a>
             </td>
             <td>{{ employee.firstName }} {{ employee.lastName }}</td>
-            <td>{{ employee.email }}</td>
+            <td class="cell--email" [title]="employee.email">{{ employee.email }}</td>
             <td>{{ employee.birthDate | formatDate }}</td>
             <td class="cell--number">{{ employee.basicSalary | formatRp }}</td>
             <td>{{ employee.group }}</td>

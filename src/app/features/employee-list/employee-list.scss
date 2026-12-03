@@ -62,15 +62,23 @@
 
 .data-table {
   width: 100%;
-  min-width: 56rem;
+  min-width: 62rem;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.85rem;
 
   th,
   td {
-    padding: 0.7rem 0.85rem;
+    padding: 0.7rem 0.6rem;
     text-align: left;
+    overflow-wrap: anywhere;
     border-bottom: 1px solid var(--border-color);
+  }
+
+  .cell--email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   thead th {
@@ -88,6 +96,38 @@
   tbody tr:hover {
     background: var(--bg-page);
   }
+}
+
+.col--username {
+  width: 10%;
+}
+
+.col--name {
+  width: 19%;
+}
+
+.col--email {
+  width: 14%;
+}
+
+.col--birthdate {
+  width: 10%;
+}
+
+.col--salary {
+  width: 13%;
+}
+
+.col--group {
+  width: 10%;
+}
+
+.col--status {
+  width: 10%;
+}
+
+.col--actions {
+  width: 14%;
 }
 
 .th-sort {
@@ -137,8 +177,15 @@
 .cell--actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   white-space: nowrap;
+
+  .btn {
+    min-height: 1.8rem;
+    padding: 0.25rem 0.45rem;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
 }
 
 .empty-state {
