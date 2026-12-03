@@ -1,11 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faPen, faPlus, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { EmployeeData, PAGE_SIZES, SortKey } from '../../core/services/employee-data';
 import { FormatRpPipe } from '../../shared/pipes/format-rp-pipe';
 import { FormatDatePipe } from '../../shared/pipes/format-date-pipe';
 import { Employee } from '../../core/models/employee.model';
 import { statusToColor } from '../../shared/status-to-color';
-
 
 type ToastTone = 'warning' | 'danger';
 
@@ -15,7 +16,7 @@ interface ToastMessage {
 }
 
 @Component({
-  imports: [RouterLink, FormatRpPipe, FormatDatePipe],
+  imports: [RouterLink, FormatRpPipe, FormatDatePipe, FaIconComponent],
   selector: 'app-employee-list',
   styleUrl: './employee-list.scss',
   templateUrl: './employee-list.html',
@@ -26,6 +27,11 @@ export class EmployeeList {
 
   protected readonly pageSizeOptions = PAGE_SIZES;
   protected readonly toast = signal<ToastMessage | null>(null);
+
+  protected readonly faPlus = faPlus;
+  protected readonly faPen = faPen;
+  protected readonly faTrash = faTrash;
+  protected readonly faXmark = faXmark;
 
   protected readonly shownStart = computed(() =>
     this.data.totalItems() === 0 ? 0 : (this.data.page() - 1) * this.data.pageSize() + 1,
