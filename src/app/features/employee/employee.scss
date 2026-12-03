@@ -14,7 +14,7 @@
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
 
-  @media (max-width: 640px) {
+  @media (width <= 640px) {
     flex-direction: column;
     align-items: stretch;
     gap: 0.5rem;
@@ -44,7 +44,7 @@
   align-items: center;
   gap: 0.7rem;
 
-  @media (max-width: 640px) {
+  @media (width <= 640px) {
     justify-content: space-between;
   }
 }
@@ -60,7 +60,7 @@
   margin: 0 auto;
   padding: 1.5rem;
 
-  @media (max-width: 640px) {
+  @media (width <= 640px) {
     padding: 1rem;
   }
 }

@@ -72,7 +72,11 @@ export class SelectSearch {
   }
 
   protected toggle(): void {
-    this.open() ? this.close() : this.openDropdown();
+    if (this.open()) {
+      this.close();
+    } else {
+      this.openDropdown();
+    }
   }
 
   protected openDropdown(): void {
