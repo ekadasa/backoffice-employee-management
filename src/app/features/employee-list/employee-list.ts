@@ -38,7 +38,7 @@ export class EmployeeList {
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
 
   protected goToAdd(): void {
-    void this.router.navigate(['/employees', 'new']);
+    void this.router.navigate(['/employees', 'add']);
   }
 
   protected goToDetail(id: string): void {
