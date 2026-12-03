@@ -11,8 +11,8 @@
   gap: 1rem;
 
   h1 {
-    margin: 0;
-    font-size: 1.7rem;
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
     color: var(--text-primary);
   }
 
@@ -26,7 +26,7 @@
   padding: 1rem;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 0.7rem;
+  border-radius: 0.75rem;
 }
 
 .toolbar {
@@ -49,6 +49,7 @@
 
   .btn {
     align-self: flex-end;
+    min-height: 2.7rem;
   }
 }
 
@@ -56,7 +57,7 @@
   overflow-x: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: 0.7rem;
+  border-radius: 0.75rem;
 }
 
 .data-table {
@@ -135,6 +136,7 @@
 
 .cell--actions {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
 }
@@ -163,6 +165,7 @@
 
 .pagination__controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
 }
@@ -182,7 +185,7 @@
   color: var(--color-warning-text);
   background: var(--color-warning-bg);
   border: 1px solid var(--color-warning);
-  border-radius: 0.7rem;
+  border-radius: 0.75rem;
   box-shadow: 0 12px 32px rgb(15 23 42 / 8%);
 
   &--danger {
@@ -193,6 +196,9 @@
 }
 
 .toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0 0.2rem;
   font-size: 1.2rem;
   line-height: 1;
