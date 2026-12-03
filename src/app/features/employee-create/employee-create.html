@@ -20,7 +20,9 @@
           [formField]="employeeForm.username"
         />
         @if (employeeForm.username().touched() && employeeForm.username().invalid()) {
-          <p class="field-hint-error">{{ employeeForm.username().getError('required')?.message }}</p>
+          <p class="field-hint-error">
+            {{ employeeForm.username().getError('required')?.message ?? employeeForm.username().getError('pattern')?.message }}
+          </p>
         }
       </div>
 

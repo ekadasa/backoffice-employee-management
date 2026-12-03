@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { EmployeeData } from '../../core/services/employee-data';
 import { EmployeeFormModel, GROUP_OPTIONS, STATUS_OPTIONS } from '../../core/models/employee.model';
 import { Router } from '@angular/router';
-import { email, form, FormField, min, required, submit, validate } from '@angular/forms/signals';
+import { email, form, FormField, min, pattern, required, submit, validate } from '@angular/forms/signals';
 import { SelectSearch } from '../../shared/select-search/select-search';
 
 function todayIso(): string {
@@ -42,7 +42,10 @@ export class EmployeeCreate {
   });
 
   protected readonly employeeForm = form(this.#model, (path) => {
-    required(path.username, { message: 'Nama pengguna tidak boleh kosong.' });
+    required(path.username, { message: 'Username tidak boleh kosong.' });
+    pattern(path.username, /^[a-zA-Z0-9._]+$/, {
+      message: 'Username hanya boleh berisi huruf, angka, titik (.), atau garis bawah (_).',
+    });
     required(path.firstName, { message: 'Nama depan tidak boleh kosong.' });
     required(path.lastName, { message: 'Nama belakang tidak boleh kosong.' });
 
